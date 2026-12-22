@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: repro-stuck
+  namespace: retry-bug-repro
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  replicas: 1
+  progressDeadlineSeconds: 3600
+  selector:
+    matchLabels:
+      app: repro-stuck
+  template:
+    metadata:
+      labels:
+        app: repro-stuck
+    spec:
+      containers:
+        - name: repro
+          image: registry.access.redhat.com/ubi9/ubi-minimal:latest
+          command: ["/bin/sh", "-c", "sleep infinity"]
+          readinessProbe:
+            exec:
+              command: ["/bin/sh", "-c", "exit 1"]
+            initialDelaySeconds: 5
+            periodSeconds: 10

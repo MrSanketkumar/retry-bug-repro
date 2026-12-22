@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: repro-config
+  namespace: retry-bug-repro
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+data:
+  test: "retry-bug-reproduction"

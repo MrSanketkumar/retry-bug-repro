@@ -5,5 +5,6 @@ metadata:
   namespace: retry-bug-repro
   annotations:
     argocd.argoproj.io/sync-wave: "1"
+    repro-trigger: "webhook-unavailable"
 spec:
   selfSigned: {}

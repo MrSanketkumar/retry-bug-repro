@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: retry-bug-repro
+  namespace: openshift-gitops
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/MrSanketkumar/retry-bug-repro.git
+    targetRevision: main
+    path: resources
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: retry-bug-repro
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    retry:
+      limit: 50
+      backoff:
+        duration: 1m
+        factor: 1
+        maxDuration: 1m
